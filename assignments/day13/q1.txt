@@ -1,0 +1,30 @@
+Q. WAP 
+1. to find sum of positions of strings "are" and "i" in the given input as a string.
+2. if the strings are not found, mark their positions as -1 for each
+
+TC_01
+i/p
+there are fruits in the basket
+6+13 
+o/p Sum = 19
+
+TC_02
+i/p
+The sun is beautiful
+-1+8
+o/p 
+Sum = 7
+
+TC_03
+i/p
+We are playing football
+exp: 3+11
+o/p 
+Sum = 14
+
+TC_04
+i/p
+he works at tcs 
+exp: -1+-1
+o/p 
+Sum = -2

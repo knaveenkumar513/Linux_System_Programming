@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: calc-server
+spec:
+  replicas: 1  # THIS is the fix
+  selector:
+    matchLabels:
+      app: calc
+  template:
+    metadata:
+      labels:
+        app: calc
+    spec:
+      containers:
+      - name: calc
+        image: calc-server
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 9090

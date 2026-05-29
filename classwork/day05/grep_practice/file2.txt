@@ -1,0 +1,5 @@
+Linux kernal is important
+Unix is the parent of the linux
+Windows server exists
+Linux commands are useful
+

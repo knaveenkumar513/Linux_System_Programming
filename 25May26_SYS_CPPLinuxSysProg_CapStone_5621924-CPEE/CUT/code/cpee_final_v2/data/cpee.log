@@ -1,0 +1,186 @@
+
+========== SESSION START: 2026-05-25 07:09:17 ==========
+2026-05-25 07:09:17 [INFO ] [CentralController] Persistent registry loaded. Previously registered nodes: [1 2 3 6 7 8 10 11 20 100 102 ]
+2026-05-25 07:09:17 [INFO ] [CentralController] CentralController instance created (Singleton). Registry starts empty.
+2026-05-25 07:09:17 [INFO ] [Logger] Logger instance created (Singleton).
+2026-05-25 07:09:17 [INFO ] [Server] select()-based multiplexing enabled — single-threaded event loop.
+2026-05-25 07:09:17 [INFO ] [Server] Dynamic node registration enabled — no pre-configured IDs.
+2026-05-25 07:09:17 [INFO ] [Server] Socket created. Bound to 0.0.0.0:8080
+2026-05-25 07:09:17 [INFO ] [Server] Signal handlers registered (SIGINT/SIGTERM).
+2026-05-25 07:09:17 [INFO ] [Server] Listening for incoming connections...
+2026-05-25 07:09:33 [INFO ] [Server] New connection from 127.0.0.1 (fd=7)
+2026-05-25 07:09:33 [INFO ] [Server] CMD_AUTHENTICATE received for Node 2
+2026-05-25 07:09:33 [INFO ] [Authenticator] AUTHENTICATE request received for Node 2
+2026-05-25 07:09:33 [DEBUG] [Authenticator] Checking registry + password for Node 2...
+2026-05-25 07:09:33 [INFO ] [Authenticator] Node 2 found in registry. Status: AUTHORIZED -> CONNECTED
+2026-05-25 07:09:33 [INFO ] [Logger] NODE_AUTHENTICATED | Node 2
+2026-05-25 07:09:33 [INFO ] [Server] Node 2 authenticated. Entering command loop.
+2026-05-25 07:09:33 [DEBUG] [CentralController] Socket fd=7 registered for Node 2
+2026-05-25 07:09:43 [INFO ] [Server] New connection from 127.0.0.1 (fd=8)
+2026-05-25 07:09:43 [INFO ] [Server] CMD_AUTHENTICATE received for Node 3
+2026-05-25 07:09:43 [INFO ] [Authenticator] AUTHENTICATE request received for Node 3
+2026-05-25 07:09:43 [DEBUG] [Authenticator] Checking registry + password for Node 3...
+2026-05-25 07:09:43 [INFO ] [Authenticator] Node 3 found in registry. Status: AUTHORIZED -> CONNECTED
+2026-05-25 07:09:43 [INFO ] [Logger] NODE_AUTHENTICATED | Node 3
+2026-05-25 07:09:43 [INFO ] [Server] Node 3 authenticated. Entering command loop.
+2026-05-25 07:09:43 [DEBUG] [CentralController] Socket fd=8 registered for Node 3
+2026-05-25 07:09:46 [DEBUG] [Server] Received from Node 3: QUERY_ONLINE
+2026-05-25 07:09:46 [INFO ] [CentralController] Request from Node 3: QUERY_ONLINE
+2026-05-25 07:09:52 [DEBUG] [Server] Received from Node 3: SEND_MESSAGE 2 we
+2026-05-25 07:09:52 [INFO ] [CentralController] MSG: Node 3 -> Node 2 | "we"
+2026-05-25 07:09:52 [INFO ] [CentralController] MSG delivered: Node 3 -> Node 2
+2026-05-25 07:09:52 [INFO ] [Logger] MSG_DELIVERED | 3->2
+2026-05-25 07:09:57 [DEBUG] [Server] Received from Node 2: DEPLOY_GLOBAL
+2026-05-25 07:09:57 [INFO ] [CentralController] Request from Node 2: DEPLOY_GLOBAL_POLICY
+2026-05-25 07:09:57 [INFO ] [CentralController] [PolicyManager] GlobalPolicyState instantiated for Node 2
+2026-05-25 07:09:57 [INFO ] [RegistryManager] Node 2 policy -> GLOBAL_POLICY ACTIVE
+2026-05-25 07:09:57 [INFO ] [Logger] POLICY_DEPLOYED | Node 2 | GLOBAL
+2026-05-25 07:10:06 [DEBUG] [Server] Received from Node 3: SEND_MESSAGE 2 er
+2026-05-25 07:10:06 [INFO ] [CentralController] MSG: Node 3 -> Node 2 | "er"
+2026-05-25 07:10:06 [INFO ] [PolicyManager] MSG lookup: Node 2 = GLOBAL_POLICY ACTIVE
+2026-05-25 07:10:06 [WARN ] [PolicyManager] MSG from Node 3 to Node 2 BLOCKED by GLOBAL_POLICY
+2026-05-25 07:10:06 [INFO ] [Logger] MSG_BLOCKED | 3->2 | GLOBAL_POLICY
+2026-05-25 07:10:16 [DEBUG] [Server] Received from Node 2: DEPLOY_SELECTIVE 3,4
+2026-05-25 07:10:16 [WARN ] [CentralController] E_RETRACT_REQUIRED (FR_04): Node 2 has GLOBAL_POLICY active. Retract current policy before deploying a different one.
+2026-05-25 07:10:21 [DEBUG] [Server] Received from Node 2: RETRACT
+2026-05-25 07:10:21 [INFO ] [CentralController] Request from Node 2: RETRACT_POLICY
+2026-05-25 07:10:21 [INFO ] [CentralController] Policy (GLOBAL_POLICY) retracted for Node 2. Registry updated: Node 2 -> IDLE
+2026-05-25 07:10:21 [INFO ] [Logger] POLICY_RETRACTED | Node 2 | was:GLOBAL_POLICY
+2026-05-25 13:48:10 [WARN ] [Server] SIGINT/SIGTERM received — sending SERVER_SHUTDOWN to all connected nodes.
+2026-05-25 13:48:10 [WARN ] [Server] Closing Node 2 (fd=7) — server shutdown.
+2026-05-25 13:48:10 [DEBUG] [CentralController] Socket unregistered for Node 2
+2026-05-25 13:48:10 [WARN ] [CentralController] E_NODE_DISCONNECTED: Node 2 disconnected. Registry updated. Active policy cleared. Resources released.
+2026-05-25 13:48:10 [INFO ] [Logger] NODE_DISCONNECTED | Node 2
+2026-05-25 13:48:10 [WARN ] [Server] Closing Node 3 (fd=8) — server shutdown.
+2026-05-25 13:48:10 [DEBUG] [CentralController] Socket unregistered for Node 3
+2026-05-25 13:48:10 [WARN ] [CentralController] E_NODE_DISCONNECTED: Node 3 disconnected. Registry updated. Active policy cleared. Resources released.
+2026-05-25 13:48:10 [INFO ] [Logger] NODE_DISCONNECTED | Node 3
+2026-05-25 13:48:10 [INFO ] [Server] All connections closed. Server shut down cleanly.
+
+========== SESSION START: 2026-05-25 13:49:10 ==========
+2026-05-25 13:49:10 [INFO ] [CentralController] No persistent registry found. Starting with empty node registry.
+2026-05-25 13:49:10 [INFO ] [CentralController] CentralController instance created (Singleton). Registry starts empty.
+2026-05-25 13:49:10 [INFO ] [Logger] Logger instance created (Singleton).
+2026-05-25 13:49:10 [INFO ] [Server] select()-based multiplexing enabled — single-threaded event loop.
+2026-05-25 13:49:10 [INFO ] [Server] Dynamic node registration enabled — no pre-configured IDs.
+2026-05-25 13:49:10 [INFO ] [Server] Socket created. Bound to 0.0.0.0:8080
+2026-05-25 13:49:10 [INFO ] [Server] Signal handlers registered (SIGINT/SIGTERM).
+2026-05-25 13:49:10 [INFO ] [Server] Listening for incoming connections...
+2026-05-25 14:17:13 [INFO ] [Server] New connection from 127.0.0.1 (fd=7)
+2026-05-25 14:17:13 [INFO ] [Server] CMD_AUTHENTICATE received for Node 1
+2026-05-25 14:17:13 [INFO ] [Authenticator] AUTHENTICATE request received for Node 1
+2026-05-25 14:17:13 [DEBUG] [Authenticator] Checking registry + password for Node 1...
+2026-05-25 14:17:13 [FATAL] [Authenticator] E_UNAUTHORIZED: Node 1 not found in registry. Connection rejected.
+2026-05-25 14:17:13 [FATAL] [Server] Node 1 auth failed (E_UNAUTHORIZED). Socket closed.
+2026-05-25 14:17:13 [DEBUG] [Server] fd=7 closed and removed from client table.
+2026-05-25 14:17:32 [INFO ] [Server] New connection from 127.0.0.1 (fd=7)
+2026-05-25 14:17:32 [INFO ] [Server] CMD_REGISTER received for Node 1
+2026-05-25 14:17:32 [INFO ] [Authenticator] REGISTER request received for Node 1
+2026-05-25 14:17:32 [INFO ] [Authenticator] Node 1 enrolled successfully. State -> CONNECTED
+2026-05-25 14:17:32 [INFO ] [RegistryManager] Registry updated: Node 1 added to authorized list.
+2026-05-25 14:17:32 [INFO ] [Logger] NODE_REGISTERED | Node 1
+2026-05-25 14:17:32 [INFO ] [Server] Node 1 enrolled. Staying connected — waiting for AUTHENTICATE.
+2026-05-25 14:17:32 [INFO ] [Server] CMD_AUTHENTICATE received for Node 1
+2026-05-25 14:17:32 [INFO ] [Authenticator] AUTHENTICATE request received for Node 1
+2026-05-25 14:17:32 [DEBUG] [Authenticator] Checking registry + password for Node 1...
+2026-05-25 14:17:32 [INFO ] [Authenticator] Node 1 found in registry. Status: AUTHORIZED -> CONNECTED
+2026-05-25 14:17:32 [INFO ] [Logger] NODE_AUTHENTICATED | Node 1
+2026-05-25 14:17:32 [INFO ] [Server] Node 1 authenticated. Entering command loop.
+2026-05-25 14:17:32 [DEBUG] [CentralController] Socket fd=7 registered for Node 1
+2026-05-25 14:17:49 [INFO ] [Server] New connection from 127.0.0.1 (fd=8)
+2026-05-25 14:17:49 [INFO ] [Server] CMD_REGISTER received for Node 2
+2026-05-25 14:17:49 [INFO ] [Authenticator] REGISTER request received for Node 2
+2026-05-25 14:17:49 [INFO ] [Authenticator] Node 2 enrolled successfully. State -> CONNECTED
+2026-05-25 14:17:49 [INFO ] [RegistryManager] Registry updated: Node 2 added to authorized list.
+2026-05-25 14:17:49 [INFO ] [Logger] NODE_REGISTERED | Node 2
+2026-05-25 14:17:49 [INFO ] [Server] Node 2 enrolled. Staying connected — waiting for AUTHENTICATE.
+2026-05-25 14:17:49 [INFO ] [Server] CMD_AUTHENTICATE received for Node 2
+2026-05-25 14:17:49 [INFO ] [Authenticator] AUTHENTICATE request received for Node 2
+2026-05-25 14:17:49 [DEBUG] [Authenticator] Checking registry + password for Node 2...
+2026-05-25 14:17:49 [INFO ] [Authenticator] Node 2 found in registry. Status: AUTHORIZED -> CONNECTED
+2026-05-25 14:17:49 [INFO ] [Logger] NODE_AUTHENTICATED | Node 2
+2026-05-25 14:17:49 [INFO ] [Server] Node 2 authenticated. Entering command loop.
+2026-05-25 14:17:49 [DEBUG] [CentralController] Socket fd=8 registered for Node 2
+2026-05-25 14:58:16 [WARN ] [Server] SIGINT/SIGTERM received — sending SERVER_SHUTDOWN to all connected nodes.
+2026-05-25 14:58:16 [WARN ] [Server] Closing Node 1 (fd=7) — server shutdown.
+2026-05-25 14:58:16 [DEBUG] [CentralController] Socket unregistered for Node 1
+2026-05-25 14:58:16 [WARN ] [CentralController] E_NODE_DISCONNECTED: Node 1 disconnected. Registry updated. Active policy cleared. Resources released.
+2026-05-25 14:58:16 [INFO ] [Logger] NODE_DISCONNECTED | Node 1
+2026-05-25 14:58:16 [WARN ] [Server] Closing Node 2 (fd=8) — server shutdown.
+2026-05-25 14:58:16 [DEBUG] [CentralController] Socket unregistered for Node 2
+2026-05-25 14:58:16 [WARN ] [CentralController] E_NODE_DISCONNECTED: Node 2 disconnected. Registry updated. Active policy cleared. Resources released.
+2026-05-25 14:58:16 [INFO ] [Logger] NODE_DISCONNECTED | Node 2
+2026-05-25 14:58:16 [INFO ] [Server] All connections closed. Server shut down cleanly.
+
+========== SESSION START: 2026-05-25 14:58:23 ==========
+2026-05-25 14:58:23 [INFO ] [CentralController] Persistent registry loaded. Previously registered nodes: [1 2 ]
+2026-05-25 14:58:23 [INFO ] [CentralController] CentralController instance created (Singleton). Registry starts empty.
+2026-05-25 14:58:23 [INFO ] [Logger] Logger instance created (Singleton).
+2026-05-25 14:58:23 [INFO ] [Server] select()-based multiplexing enabled — single-threaded event loop.
+2026-05-25 14:58:23 [INFO ] [Server] Dynamic node registration enabled — no pre-configured IDs.
+2026-05-25 14:58:23 [INFO ] [Server] Socket created. Bound to 0.0.0.0:8080
+2026-05-25 14:58:23 [INFO ] [Server] Signal handlers registered (SIGINT/SIGTERM).
+2026-05-25 14:58:23 [INFO ] [Server] Listening for incoming connections...
+2026-05-25 14:58:51 [INFO ] [Server] New connection from 127.0.0.1 (fd=7)
+2026-05-25 14:58:51 [INFO ] [Server] CMD_REGISTER received for Node 3
+2026-05-25 14:58:51 [INFO ] [Authenticator] REGISTER request received for Node 3
+2026-05-25 14:58:51 [INFO ] [Authenticator] Node 3 enrolled successfully. State -> CONNECTED
+2026-05-25 14:58:51 [INFO ] [RegistryManager] Registry updated: Node 3 added to authorized list.
+2026-05-25 14:58:51 [INFO ] [Logger] NODE_REGISTERED | Node 3
+2026-05-25 14:58:51 [INFO ] [Server] Node 3 enrolled. Staying connected — waiting for AUTHENTICATE.
+2026-05-25 14:58:51 [INFO ] [Server] CMD_AUTHENTICATE received for Node 3
+2026-05-25 14:58:51 [INFO ] [Authenticator] AUTHENTICATE request received for Node 3
+2026-05-25 14:58:51 [DEBUG] [Authenticator] Checking registry + password for Node 3...
+2026-05-25 14:58:51 [INFO ] [Authenticator] Node 3 found in registry. Status: AUTHORIZED -> CONNECTED
+2026-05-25 14:58:51 [INFO ] [Logger] NODE_AUTHENTICATED | Node 3
+2026-05-25 14:58:51 [INFO ] [Server] Node 3 authenticated. Entering command loop.
+2026-05-25 14:58:51 [DEBUG] [CentralController] Socket fd=7 registered for Node 3
+2026-05-25 14:59:09 [INFO ] [Server] New connection from 127.0.0.1 (fd=8)
+2026-05-25 14:59:09 [INFO ] [Server] CMD_REGISTER received for Node 4
+2026-05-25 14:59:09 [INFO ] [Authenticator] REGISTER request received for Node 4
+2026-05-25 14:59:09 [INFO ] [Authenticator] Node 4 enrolled successfully. State -> CONNECTED
+2026-05-25 14:59:09 [INFO ] [RegistryManager] Registry updated: Node 4 added to authorized list.
+2026-05-25 14:59:09 [INFO ] [Logger] NODE_REGISTERED | Node 4
+2026-05-25 14:59:09 [INFO ] [Server] Node 4 enrolled. Staying connected — waiting for AUTHENTICATE.
+2026-05-25 14:59:09 [INFO ] [Server] CMD_AUTHENTICATE received for Node 4
+2026-05-25 14:59:09 [INFO ] [Authenticator] AUTHENTICATE request received for Node 4
+2026-05-25 14:59:09 [DEBUG] [Authenticator] Checking registry + password for Node 4...
+2026-05-25 14:59:09 [INFO ] [Authenticator] Node 4 found in registry. Status: AUTHORIZED -> CONNECTED
+2026-05-25 14:59:09 [INFO ] [Logger] NODE_AUTHENTICATED | Node 4
+2026-05-25 14:59:09 [INFO ] [Server] Node 4 authenticated. Entering command loop.
+2026-05-25 14:59:09 [DEBUG] [CentralController] Socket fd=8 registered for Node 4
+2026-05-25 14:59:19 [DEBUG] [Server] Received from Node 3: SEND_MESSAGE 4 hi 
+2026-05-25 14:59:19 [INFO ] [CentralController] MSG: Node 3 -> Node 4 | "hi "
+2026-05-25 14:59:19 [INFO ] [CentralController] MSG delivered: Node 3 -> Node 4
+2026-05-25 14:59:19 [INFO ] [Logger] MSG_DELIVERED | 3->4
+2026-05-25 14:59:28 [DEBUG] [Server] Received from Node 3: DEPLOY_GLOBAL
+2026-05-25 14:59:28 [INFO ] [CentralController] Request from Node 3: DEPLOY_GLOBAL_POLICY
+2026-05-25 14:59:28 [INFO ] [CentralController] [PolicyManager] GlobalPolicyState instantiated for Node 3
+2026-05-25 14:59:28 [INFO ] [RegistryManager] Node 3 policy -> GLOBAL_POLICY ACTIVE
+2026-05-25 14:59:28 [INFO ] [Logger] POLICY_DEPLOYED | Node 3 | GLOBAL
+2026-05-25 14:59:38 [DEBUG] [Server] Received from Node 4: SEND_MESSAGE 3 we
+2026-05-25 14:59:38 [INFO ] [CentralController] MSG: Node 4 -> Node 3 | "we"
+2026-05-25 14:59:38 [INFO ] [PolicyManager] MSG lookup: Node 3 = GLOBAL_POLICY ACTIVE
+2026-05-25 14:59:38 [WARN ] [PolicyManager] MSG from Node 4 to Node 3 BLOCKED by GLOBAL_POLICY
+2026-05-25 14:59:38 [INFO ] [Logger] MSG_BLOCKED | 4->3 | GLOBAL_POLICY
+2026-05-25 14:59:53 [DEBUG] [Server] Received from Node 3: DEPLOY_SELECTIVE 4
+2026-05-25 14:59:53 [WARN ] [CentralController] E_RETRACT_REQUIRED (FR_04): Node 3 has GLOBAL_POLICY active. Retract current policy before deploying a different one.
+2026-05-25 14:59:59 [DEBUG] [Server] Received from Node 3: RETRACT
+2026-05-25 14:59:59 [INFO ] [CentralController] Request from Node 3: RETRACT_POLICY
+2026-05-25 14:59:59 [INFO ] [CentralController] Policy (GLOBAL_POLICY) retracted for Node 3. Registry updated: Node 3 -> IDLE
+2026-05-25 14:59:59 [INFO ] [Logger] POLICY_RETRACTED | Node 3 | was:GLOBAL_POLICY
+2026-05-25 15:00:09 [DEBUG] [Server] Received from Node 3: SEND_MESSAGE 1 qw
+2026-05-25 15:00:09 [INFO ] [CentralController] MSG: Node 3 -> Node 1 | "qw"
+2026-05-25 15:00:09 [WARN ] [CentralController] MSG: Target Node 1 not connected. Message dropped.
+2026-05-25 15:00:15 [DEBUG] [Server] Received from Node 3: QUERY_ONLINE
+2026-05-25 15:00:15 [INFO ] [CentralController] Request from Node 3: QUERY_ONLINE
+2026-05-25 15:00:37 [WARN ] [Server] SIGINT/SIGTERM received — sending SERVER_SHUTDOWN to all connected nodes.
+2026-05-25 15:00:37 [WARN ] [Server] Closing Node 3 (fd=7) — server shutdown.
+2026-05-25 15:00:37 [DEBUG] [CentralController] Socket unregistered for Node 3
+2026-05-25 15:00:37 [WARN ] [CentralController] E_NODE_DISCONNECTED: Node 3 disconnected. Registry updated. Active policy cleared. Resources released.
+2026-05-25 15:00:37 [INFO ] [Logger] NODE_DISCONNECTED | Node 3
+2026-05-25 15:00:37 [WARN ] [Server] Closing Node 4 (fd=8) — server shutdown.
+2026-05-25 15:00:37 [DEBUG] [CentralController] Socket unregistered for Node 4
+2026-05-25 15:00:37 [WARN ] [CentralController] E_NODE_DISCONNECTED: Node 4 disconnected. Registry updated. Active policy cleared. Resources released.
+2026-05-25 15:00:37 [INFO ] [Logger] NODE_DISCONNECTED | Node 4
+2026-05-25 15:00:37 [INFO ] [Server] All connections closed. Server shut down cleanly.

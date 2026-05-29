@@ -1,0 +1,12 @@
+Deposit: Balance = 1100
+Withdraw: Balance = 950
+Deposit: Balance = 1050
+Withdraw: Balance = 900
+Deposit: Balance = 1150
+Withdraw: Balance = 850
+Deposit: Balance = 1250
+Withdraw: Balance = 800
+Deposit: Balance = 1350
+Withdraw: Balance = 750
+
+Final Balance = 750

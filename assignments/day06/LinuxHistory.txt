@@ -1,0 +1,14 @@
+History of Linux
+
+
+Linux was created in 1991 by Linus Torvalds, a computer science student from Finland.He developed the Linux kernal
+as free open source alternative to the MINIX operating system.The project quickly gained popularity When developers
+from around the world started contributing to it.
+
+Linux works together with tools from the GNU Project, started by Richard Stallman, which aimed to create a create
+a completely free operating system. Because of this collaboration,the system often called GNU/Linux.
+
+Philosophy of GNU/Linux
+
+The GNU/Linux philosophy is based on open-source principles. It promotes freedom to use,study,modify,and distribute
+software. Collaboration,transparency,and community driven development are key ideas behind the GNU/Linux ecosystem. 
